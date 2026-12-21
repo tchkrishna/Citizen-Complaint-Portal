@@ -1,0 +1,1 @@
+package com.smartcity.portal.repo;import com.smartcity.portal.entity.ComplaintMedia;import org.springframework.data.jpa.repository.JpaRepository;import java.util.*;public interface ComplaintMediaRepository extends JpaRepository<ComplaintMedia,Long>{List<ComplaintMedia> findByComplaintIdOrderByUploadedAtAsc(Long id);}

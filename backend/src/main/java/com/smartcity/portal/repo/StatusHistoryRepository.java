@@ -1,0 +1,1 @@
+package com.smartcity.portal.repo;import com.smartcity.portal.entity.StatusHistory;import org.springframework.data.jpa.repository.JpaRepository;import java.util.List;public interface StatusHistoryRepository extends JpaRepository<StatusHistory,Long>{List<StatusHistory> findByComplaintIdOrderByUpdatedAtAsc(Long id);}

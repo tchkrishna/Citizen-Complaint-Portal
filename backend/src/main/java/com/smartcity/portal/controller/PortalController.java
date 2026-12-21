@@ -1,0 +1,8 @@
+package com.smartcity.portal.controller;import com.smartcity.portal.entity.*;import com.smartcity.portal.service.PortalService;import org.springframework.web.bind.annotation.*;import java.util.*;
+@RestController @RequestMapping("/api") public class PortalController{private final PortalService s;public PortalController(PortalService s){this.s=s;}
+ @GetMapping("/public/stats") public Map<String,Long> stats(){return Map.of("totalComplaints",s.complaints.count(),"resolvedComplaints",s.complaints.countByStatus("RESOLVED"),"pendingComplaints",s.complaints.countByStatus("PENDING"),"registeredCitizens",s.citizens.count());}
+ @GetMapping("/dashboard/stats") public Map<String,Long> dashboard(){return stats();}
+ @GetMapping("/public/announcements")  public List<Announcement> announcements(){return s.announcements.findByActiveTrueOrderByPublishedDateDesc();}
+ @PostMapping("/announcements") public Announcement publish(@RequestBody Map<String,String> m){Announcement a=new Announcement();a.title=PortalService.req(m,"title");a.message=PortalService.req(m,"message");return s.announcements.save(a);}
+ @GetMapping("/citizens") public List<Citizen> citizens(){return s.citizens.findAll();}@PutMapping("/citizens/{id}") public Citizen citizen(@PathVariable Long id,@RequestBody Map<String,Object> m){Citizen c=s.citizens.findById(id).orElseThrow();c.fullName=Objects.toString(m.get("fullName"),c.fullName);c.phone=Objects.toString(m.get("phone"),c.phone);c.ward=Objects.toString(m.get("ward"),c.ward);if(m.containsKey("active"))c.active=Boolean.parseBoolean(m.get("active").toString());return s.citizens.save(c);}@DeleteMapping("/citizens/{id}") public void deleteCitizen(@PathVariable Long id){s.citizens.deleteById(id);}
+}
