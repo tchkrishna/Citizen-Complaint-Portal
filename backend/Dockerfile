@@ -12,6 +12,6 @@ WORKDIR /app
 
 COPY --from=build /app/target/*.jar app.jar
 
-EXPOSE 10000
+EXPOSE 8080
 
-CMD ["sh", "-c", "java -Dserver.port=${PORT:-10000} -jar app.jar"]
+CMD ["sh", "-c", "java -Xms128m -Xmx384m -XX:+UseSerialGC -XX:TieredStopAtLevel=1 -Dspring.main.lazy-initialization=true -Dserver.port=${PORT:-8080} -jar app.jar"]
