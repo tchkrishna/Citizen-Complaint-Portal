@@ -11,3 +11,25 @@ body{font-family:Inter,'Poppins','DM Sans',sans-serif;background:var(--surface-s
 @media(max-width:760px){.workTop{gap:10px;align-items:flex-start}.topUser{justify-content:flex-end}.sidebar{z-index:1100}.tableWrap{overflow-x:auto}.help-fab{right:14px;bottom:14px}.assistant-panel{right:12px;bottom:72px}}
 @media(prefers-reduced-motion:reduce){*,*::before,*::after{scroll-behavior:auto!important;animation-duration:.01ms!important;transition-duration:.01ms!important}}
 .media-lightbox{position:fixed;inset:0;z-index:3000;background:rgba(2,6,23,.88);display:grid;place-items:center;padding:24px}.media-lightbox img{max-width:92vw;max-height:88vh;object-fit:contain;border-radius:12px}.media-lightbox button{position:absolute;right:24px;top:18px;background:#fff;color:#111;border:0;border-radius:50%;width:42px;height:42px;font-size:28px}
+#submitComplaintBtn:disabled {
+    opacity: 0.7;
+    cursor: not-allowed;
+}
+
+.loading-spinner {
+    display: inline-block;
+    width: 15px;
+    height: 15px;
+    border: 2px solid #ffffff;
+    border-top-color: transparent;
+    border-radius: 50%;
+    animation: spin 0.7s linear infinite;
+    margin-right: 8px;
+    vertical-align: middle;
+}
+
+@keyframes spin {
+    to {
+        transform: rotate(360deg);
+    }
+}

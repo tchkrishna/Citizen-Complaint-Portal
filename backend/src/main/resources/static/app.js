@@ -423,7 +423,7 @@ async function citizenPage(page) {
             </div>
             <div id="similarPanel"></div>
           </div>
-          <button class="btn primary">Submit complaint →</button>
+          <button class="btn primary" id="submitComplaintBtn" type="submit">Submit complaint →</button>
           <p class="message" id="formMsg"></p>
         </form>
       </div>
@@ -1398,3 +1398,41 @@ document.addEventListener('DOMContentLoaded', () => {
   setLanguage(savedLang);
   if ('speechSynthesis' in window) speechSynthesis.getVoices();
 });
+
+const submitBtn = document.getElementById("submitComplaintBtn");
+
+async function submitComplaint(event) {
+    event.preventDefault();
+
+    if (submitBtn.disabled) return;
+
+    submitBtn.disabled = true;
+    submitBtn.innerHTML =
+        '<span class="loading-spinner"></span>Sending...';
+
+    try {
+        // Keep your existing API request here
+        const response = await fetch(API_BASE_URL + "/api/complaints", {
+            method: "POST",
+            body: complaintFormData
+        });
+
+        if (!response.ok) {
+            throw new Error("Complaint submission failed");
+        }
+
+        const result = await response.json();
+
+        alert("Complaint submitted successfully!");
+
+        // Your existing success handling here
+
+    } catch (error) {
+        alert("Unable to submit complaint. Please try again.");
+        console.error(error);
+
+    } finally {
+        submitBtn.disabled = false;
+        submitBtn.innerHTML = "Submit Complaint";
+    }
+}
