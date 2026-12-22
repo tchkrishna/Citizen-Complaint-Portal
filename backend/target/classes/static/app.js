@@ -423,7 +423,7 @@ async function citizenPage(page) {
             </div>
             <div id="similarPanel"></div>
           </div>
-          <button class="btn primary">Submit complaint →</button>
+          <button class="btn primary" id="submitComplaintBtn" type="submit">Submit complaint →</button>
           <p class="message" id="formMsg"></p>
         </form>
       </div>
@@ -433,27 +433,65 @@ async function citizenPage(page) {
     $('complaintImages').onchange = previewImages;
 
     const form = $('complaintForm');
-    form.onsubmit = async (e) => {
-      e.preventDefault();
-      const d = Object.fromEntries(new FormData(e.target));
-      try {
+
+form.onsubmit = async (e) => {
+    e.preventDefault();
+
+    const submitBtn = $('submitComplaintBtn');
+    const formMsg = $('formMsg');
+
+    if (submitBtn.disabled) return;
+
+    submitBtn.disabled = true;
+    submitBtn.innerHTML =
+        '<span class="loading-spinner"></span> Sending...';
+
+    formMsg.textContent = '';
+
+    try {
+        const d = Object.fromEntries(new FormData(form));
+
         const fd = new FormData();
-        fd.append('complaint', new Blob([JSON.stringify(d)], { type: 'application/json' }));
-        [...$('complaintImages').files].forEach((f) => fd.append('images', f));
+        fd.append(
+            'complaint',
+            new Blob([JSON.stringify(d)], {
+                type: 'application/json'
+            })
+        );
+
+        [...$('complaintImages').files].forEach((f) => {
+            fd.append('images', f);
+        });
+
         const video = $('complaintVideo').files[0];
         if (video) fd.append('video', video);
 
-        const res = await fetch('/api/complaints', { method: 'POST', body: fd });
-        const created = await res.json();
-        if (!res.ok) throw new Error(created.message || 'Upload failed');
+        const res = await fetch('/api/complaints', {
+            method: 'POST',
+            body: fd
+        });
 
-        $('formMsg').textContent = 'Complaint submitted successfully: ' + created.complaintCode;
-        e.target.reset();
+        const created = await res.json();
+
+        if (!res.ok) {
+            throw new Error(created.message || 'Upload failed');
+        }
+
+        formMsg.textContent =
+            'Complaint submitted successfully: ' + created.complaintCode;
+
+        form.reset();
         $('imagePreviews').innerHTML = '';
-      } catch (err) {
-        $('formMsg').textContent = err.message;
-      }
-    };
+        selectedImages = [];
+
+    } catch (err) {
+        formMsg.textContent = err.message;
+
+    } finally {
+        submitBtn.disabled = false;
+        submitBtn.innerHTML = 'Submit complaint →';
+    }
+};
 
     form.querySelector('[name=title]').addEventListener('input', checkSimilar);
     form.querySelector('[name=description]').addEventListener('input', checkSimilar);
@@ -1398,3 +1436,41 @@ document.addEventListener('DOMContentLoaded', () => {
   setLanguage(savedLang);
   if ('speechSynthesis' in window) speechSynthesis.getVoices();
 });
+
+const submitBtn = document.getElementById("submitComplaintBtn");
+
+async function submitComplaint(event) {
+    event.preventDefault();
+
+    if (submitBtn.disabled) return;
+
+    submitBtn.disabled = true;
+    submitBtn.innerHTML =
+        '<span class="loading-spinner"></span>Sending...';
+
+    try {
+        // Keep your existing API request here
+        const response = await fetch(API_BASE_URL + "/api/complaints", {
+            method: "POST",
+            body: complaintFormData
+        });
+
+        if (!response.ok) {
+            throw new Error("Complaint submission failed");
+        }
+
+        const result = await response.json();
+
+        alert("Complaint submitted successfully!");
+
+        // Your existing success handling here
+
+    } catch (error) {
+        alert("Unable to submit complaint. Please try again.");
+        console.error(error);
+
+    } finally {
+        submitBtn.disabled = false;
+        submitBtn.innerHTML = "Submit Complaint";
+    }
+}

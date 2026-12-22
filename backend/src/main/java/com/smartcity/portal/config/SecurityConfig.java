@@ -1,12 +1,17 @@
 
 package com.smartcity.portal.config;
 
+import java.util.List;
+
 import org.springframework.context.annotation.Bean;
 import org.springframework.context.annotation.Configuration;
 import org.springframework.security.config.annotation.web.builders.HttpSecurity;
 import org.springframework.security.crypto.bcrypt.BCryptPasswordEncoder;
 import org.springframework.security.crypto.password.PasswordEncoder;
 import org.springframework.security.web.SecurityFilterChain;
+import org.springframework.web.cors.CorsConfiguration;
+import org.springframework.web.cors.CorsConfigurationSource;
+import org.springframework.web.cors.UrlBasedCorsConfigurationSource;
 
 @Configuration
 public class SecurityConfig {
@@ -17,15 +22,38 @@ public class SecurityConfig {
     }
 
     @Bean
+    public CorsConfigurationSource corsConfigurationSource() {
+        CorsConfiguration config = new CorsConfiguration();
+
+        config.setAllowedOrigins(List.of(
+            "https://citizen-complaint-portal-5ol7.onrender.com"
+        ));
+
+        config.setAllowedMethods(List.of(
+            "GET", "POST", "PUT", "DELETE", "OPTIONS", "PATCH"
+        ));
+
+        config.setAllowedHeaders(List.of("*"));
+        config.setAllowCredentials(true);
+
+        UrlBasedCorsConfigurationSource source =
+            new UrlBasedCorsConfigurationSource();
+
+        source.registerCorsConfiguration("/**", config);
+
+        return source;
+    }
+
+    @Bean
     public SecurityFilterChain filterChain(HttpSecurity http)
             throws Exception {
 
         http
+            .cors(cors -> cors.configurationSource(corsConfigurationSource()))
             .csrf(csrf -> csrf.disable())
 
             .authorizeHttpRequests(auth -> auth
 
-                // Public pages and authentication
                 .requestMatchers(
                     "/",
                     "/index.html",
@@ -37,11 +65,9 @@ public class SecurityConfig {
                     "/h2-console/**"
                 ).permitAll()
 
-                // Public assistant endpoint
                 .requestMatchers("/api/assistant/ask")
                 .permitAll()
 
-                // Admin-only operations
                 .requestMatchers(
                     "/api/complaints/*/status",
                     "/api/complaints/*/merge",
@@ -50,7 +76,6 @@ public class SecurityConfig {
                     "/api/reports/**"
                 ).hasRole("ADMIN")
 
-                // Authenticated operations
                 .requestMatchers(
                     "/api/complaints/**",
                     "/api/media/**",
@@ -63,9 +88,7 @@ public class SecurityConfig {
             )
 
             .headers(headers ->
-                headers.frameOptions(frame ->
-                    frame.sameOrigin()
-                )
+                headers.frameOptions(frame -> frame.sameOrigin())
             );
 
         return http.build();
