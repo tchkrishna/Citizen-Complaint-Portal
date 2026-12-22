@@ -185,7 +185,7 @@ Citizen-Smart-City-Portal/
 ### Step 1: Clone the Repository
 
 ```bash
-git clone 
+git clone https://github.com/tchkrishna/Citizen-Complaint-Portal.git
 ```
 
 Move into the project directory:
@@ -344,23 +344,23 @@ HTTPS should be used for production deployment to protect information transmitte
 
 The following are the main API endpoint groups used by the frontend. Exact request methods and parameters depend on the backend controller implementation.
 
-| API Endpoint | Purpose |
-|---|---|
-| `/api/auth/login` | User login |
-| `/api/auth/register/citizen` | Citizen registration |
-| `/api/auth/register/admin` | Administrator registration |
-| `/api/auth/logout` | Logout |
-| `/api/auth/me` | Restore/check login session |
-| `/api/public/stats` | Public dashboard statistics |
-| `/api/public/announcements` | Public announcements |
-| `/api/complaints` | Complaint operations |
-| `/api/complaints/citizen/{id}` | Citizen complaint records |
-| `/api/media/{id}` | Access complaint media |
-| `/api/citizens` | Citizen management |
-| `/api/announcements` | Announcement management |
-| `/api/community` | Community-related operations |
-| `/api/assistant/ask` | Help assistant |
-| `/api/reports` | Administrative reports |
+|          API Endpoint          |           Purpose          |
+|--------------------------------|----------------------------|
+|         `/api/auth/login`      |         User login         |
+|   `/api/auth/register/citizen` |     Citizen registration   |
+|    `/api/auth/register/admin`  | Administrator registration |
+|       `/api/auth/logout`       |           Logout           |
+|         `/api/auth/me`         | Restore/check login session|
+|      `/api/public/stats`       | Public dashboard statistics|
+|    `/api/public/announcements` |     Public announcements   |
+|        `/api/complaints`       |     Complaint operations   |
+| `/api/complaints/citizen/{id}` | Citizen complaint records  |
+|         `/api/media/{id}`      |    Access complaint media  |
+|          `/api/citizens`       |      Citizen management    |
+|        `/api/announcements`    |   Announcement management  |
+|         `/api/community`       |Community-related operations|
+|       `/api/assistant/ask`     |      Help assistant        |
+|         `/api/reports`         |   Administrative reports   |
 
 ## 14. Deployment on Render
 
@@ -391,7 +391,7 @@ mvn clean package
 6. Configure the start command:
 
 ```bash
-java -jar target/YOUR-APPLICATION-JAR.jar
+java -jar target/Citizen-Portal-JAR.jar
 ```
 
 7. Configure environment variables if required.
@@ -478,7 +478,7 @@ By using Java, Spring Boot, Spring Security, HTML, CSS, JavaScript, and H2 Datab
 
 **Technology Stack:** Java, Spring Boot, HTML, CSS, JavaScript, H2 Database
 
-**Repository:
+**Repository: https://github.com/tchkrishna/Citizen-Complaint-Portal.git
 
 **Frontend Deployment:https://citizen-complaint-portal-5ol7.onrender.com/
 
